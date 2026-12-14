@@ -41,6 +41,12 @@ This first public edition presents selected findings from a larger local study. 
 
 The project has no installable camera firmware. Nova is an independent preview prototype studied alongside stock behavior. Full stock boot, capture, recording, camera-side custom looks and live-view color accuracy remain open.
 
+## Why I started this
+
+I want to bring my own LUTs into Photo Styles on the first-generation S5 and trust the preview when taking a still. [NOVA by frxncyyy](https://github.com/frxncyyy/nova) for the GX80, GX85 and GX7 Mark II inspired this work. Thanks to the NOVA contributors for sharing their research. The S5 study is independent, and its local prototype has no official connection to NOVA.
+
+[Read the first release announcement](https://github.com/Javo-TT/lumix-s5-research/releases/tag/v0.1.0).
+
 ## Participate
 
 Read [how to contribute](CONTRIBUTING.md) and the [material policy](THIRD-PARTY-MATERIAL.md) before opening an issue. Please share summaries and synthetic examples only. Keep firmware, vendor code, keys, photographs and device identifiers private.
