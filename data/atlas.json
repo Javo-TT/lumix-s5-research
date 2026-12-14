@@ -1,0 +1,213 @@
+{
+  "model": "Panasonic LUMIX DC-S5",
+  "revision": "2.9",
+  "container_sha256": "b2ec4aeec209693b874df8dfdf11fc85b38fa4675b44ec554b7a167f430827e1",
+  "inventory": {
+    "components": 48,
+    "paths": 990,
+    "demonstrated": 26,
+    "structural": 360,
+    "inferred": 573,
+    "open": 79
+  },
+  "chapters": [
+    {
+      "id": "F24",
+      "title": "Boot and dispatch",
+      "method": "Replay",
+      "evidence": [
+        "E0066",
+        "E0075",
+        "E0082"
+      ],
+      "question": "Where does stock execution begin to schedule work?",
+      "observation": "QEMU reaches the memory-management handoff in loader three. A separate Unicorn replay runs a setup worker before task 1 and reaches the idle loop.",
+      "control": "A replay that starts at task setup selects task 1 directly. The entry point changes what you see first.",
+      "open": "A continuous power-on sequence across the cores remains unverified. Trace the boundary between the two runs."
+    },
+    {
+      "id": "F25",
+      "title": "Services and interrupts",
+      "method": "Replay",
+      "evidence": [
+        "E0074",
+        "E0229"
+      ],
+      "question": "What must finish before the secondary processors start?",
+      "observation": "A startup pass makes 1,783 service registrations before processor release in the observed run.",
+      "control": "Simulated failure at the first or the last registration prevents release. Both ends of the list matter.",
+      "open": "Which of the 287 task entries complete I/O jobs, and which only relay replies?"
+    },
+    {
+      "id": "F26",
+      "title": "Interprocessor messaging",
+      "method": "Replay",
+      "evidence": [
+        "E0122",
+        "E0124",
+        "E0125"
+      ],
+      "question": "Why does the interface wait during a screen change?",
+      "observation": "With a modeled peer and a matching channel identity, the link exchanges a request and reply. The UI can commit screen 2.",
+      "control": "Under the earlier fixture the second request stalls. Several modeled inputs change together, so no single cause has been established.",
+      "open": "Follow the real peer through startup and mounting. The reply in this replay comes from a stand-in."
+    },
+    {
+      "id": "F27",
+      "title": "Controls and user interface",
+      "method": "Replay",
+      "evidence": [
+        "E0115",
+        "E0129",
+        "E0131",
+        "E0140",
+        "E0149"
+      ],
+      "question": "Does pressing PLAY always mean playback?",
+      "observation": "In a configured state, PLAY selects screen 2. Recorded vector graphics operations describe a separate user interface layer over the picture.",
+      "control": "During initial setup a prompt consumes the input instead. Asking for a screen directly tests drawing without testing button routing.",
+      "open": "Which view changes can be reproduced solely by normal controls? Verify color order separately from layout."
+    },
+    {
+      "id": "F28",
+      "title": "Photo playback",
+      "method": "Replay",
+      "evidence": [
+        "E0152",
+        "E0156",
+        "E0200",
+        "E0229",
+        "E0232"
+      ],
+      "question": "How far can the original software take a photograph?",
+      "observation": "Stock file handling reads 591,951 bytes from a modeled card. Host decoding and scaling produce a 960 × 640 picture plane. Two pre-PLAY restores repeat the recorded reads.",
+      "control": "A formatted empty card yields message 8 and no picture. Both cards remain unchanged. A drawing made after the picture tick changes a reconstruction if included.",
+      "open": "Measure the difference between the reconstructed composite and actual display output. Check overlay timing independently of picture identity."
+    },
+    {
+      "id": "F29",
+      "title": "Shutter readiness",
+      "method": "Replay",
+      "evidence": [
+        "E0132",
+        "E0201",
+        "E0211"
+      ],
+      "question": "Does the shutter event actually start a capture?",
+      "observation": "A half-press reaches its handler. During the recorded window the camera logic remains in an unready state.",
+      "control": "Releasing at two different times changes the release timeline while the UI remains unchanged. Neither run establishes a shot.",
+      "open": "Identify the naturally occurring readiness transition and distinguish a successful request from a cancelled one."
+    },
+    {
+      "id": "F30",
+      "title": "Frame ownership",
+      "method": "Replay",
+      "evidence": [
+        "E0202",
+        "E0212"
+      ],
+      "question": "When can an imaging buffer be reused?",
+      "observation": "With three occupied queue entries, a new submission uses the fourth slot. The job identity survives the observed handoff.",
+      "control": "Reading an unoccupied slot leaves the output untouched. A separate host plane round trip tests the model only.",
+      "open": "Find a matching completion and the first subsequent reuse of the same buffer. Account for dropped jobs."
+    },
+    {
+      "id": "F31",
+      "title": "Remote preview layout",
+      "method": "Replay",
+      "evidence": [
+        "E0159",
+        "E0164"
+      ],
+      "question": "Is an image format selector enough to decode a preview?",
+      "observation": "At 640 × 480, two modes produce selector 3 with byte strides of 640/320 and 1280/1280. Stride measures the distance between row starts.",
+      "control": "Two other observations preserve strides while changing selector. On a padded 320-pixel row the pitch is 384 bytes.",
+      "open": "Establish plane order, range, transfer and frame continuity for each mode before comparing color."
+    },
+    {
+      "id": "F32",
+      "title": "Photo Styles and grain",
+      "method": "Replay",
+      "evidence": [
+        "E0013",
+        "E0015",
+        "E0165"
+      ],
+      "question": "Does a stored grain level imply visible grain?",
+      "observation": "Style-dependent settings feed a still-image job. The level and the enable decision travel separately.",
+      "control": "Keeping the level at 5 while changing style or submode can change the enable state. A calibrated still alone cannot establish preview color.",
+      "open": "Compare matched outputs for stills, monitoring and recording. A job parameter alone cannot establish a pixel effect."
+    },
+    {
+      "id": "F33",
+      "title": "Still image outputs",
+      "method": "Archive",
+      "evidence": [
+        "E0203",
+        "E0213",
+        "E0232"
+      ],
+      "question": "Which part of the photograph carries its identity?",
+      "observation": "An archived multi-picture JPEG contains a 6000 × 4000 primary image with camera metadata and a 1620 × 1080 secondary image with much less metadata.",
+      "control": "The truncated copy fails decoding. Seven RAW examples came from different captures, so the set cannot establish a paired RAW result.",
+      "open": "Track main image, thumbnail, metadata and RAW completion for one shot. Corrupt input is a separate test from cancelling capture."
+    },
+    {
+      "id": "F34",
+      "title": "Movie recording",
+      "method": "Static",
+      "evidence": [
+        "E0204",
+        "E0214"
+      ],
+      "question": "How many recording choices are actually declared?",
+      "observation": "Two menu lists each give the same ordered set of 44 recording choices, split into 31 MOV and 13 MP4 declarations.",
+      "control": "Counting both copies would double-count the choices. A synthetic stream checker can reject missing metadata without proving a real mode works.",
+      "open": "Trace a single selected mode through timing, encoder, audio, multiplexing, writing and clean stop."
+    },
+    {
+      "id": "F35",
+      "title": "Storage lifecycle",
+      "method": "Replay",
+      "evidence": [
+        "E0147",
+        "E0205",
+        "E0214",
+        "E0229",
+        "E0232"
+      ],
+      "question": "Can a failed read look like an empty card?",
+      "observation": "Absent, present-only and mounted-empty cases give different messages. Damaged file data can prevent display even after successful reads.",
+      "control": "A broken allocation chain returns no bytes. An intact chain pointing to zeroed data supplies bytes. Neither produces a picture in the observed window.",
+      "open": "Observe full-volume behavior, interruption and file finalization separately. A fixture size limit does not simulate a full stock volume."
+    },
+    {
+      "id": "F36",
+      "title": "Companion connectivity",
+      "method": "Static",
+      "evidence": [
+        "E0034",
+        "E0194"
+      ],
+      "question": "What is known about the camera and companion boundary?",
+      "observation": "V2.8 and V2.9 have identical device trees. Of 23 files in the WLAN comparison, 19 have matching hashes and four differ. A separate Nova host prototype supports local preview sessions.",
+      "control": "Local disconnect, revocation and restart checks exercise the prototype only. They give no evidence of an active camera radio.",
+      "open": "Document which supported app operations survive a normal reconnect on a physical camera."
+    },
+    {
+      "id": "F37",
+      "title": "Power and resume",
+      "method": "Replay",
+      "evidence": [
+        "E0083",
+        "E0084",
+        "E0206",
+        "E0228"
+      ],
+      "question": "Does startup prove that a camera can resume?",
+      "observation": "A modeled power request refreshes eight data slots and returns to idle. A separate sleep trace reaches the memory sleep path.",
+      "control": "A fresh reset reaches a different wait path. Matching a final idle state cannot establish whether the earlier session survived.",
+      "open": "Distinguish cold boot, suspend, wake, charge and shutdown using preserved state and independent observations."
+    }
+  ]
+}
