@@ -14,6 +14,12 @@ When you press PLAY on an empty card, the camera still does a surprising amount 
 | [Reproduce the examples](docs/METHODS.md) | Run two synthetic exercises or identify a local V2.9 file |
 | [Research roadmap](ROADMAP.md) | Pick an experiment and see what would count as evidence |
 
+## The goal
+
+Add what the S5 lacks, starting with my own LUTs in Photo Styles and an accurate live view, through an SD card add-on that leaves Panasonic's firmware in charge.
+
+This is the aim. No such add-on exists yet, and [what remains open](#what-the-evidence-covers) is listed below.
+
 ## Try it in a minute
 
 Python 3.11 or newer. Everything here runs offline with the standard library. The first four commands need only this checkout.
