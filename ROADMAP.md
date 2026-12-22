@@ -17,4 +17,4 @@
 - Compare preview and stored color on separate held-out scenes.
 - Improve the classification of the 652 unresolved roles. Require a distinguishing observation before changing a classification.
 
-The public release schedule is independent of the physical camera validation schedule. No installation or hardware modification is a project milestone here.
+The public release schedule is independent of the physical camera validation schedule. Running on the camera is the long-term aim. Installation is not a milestone of this research release.
