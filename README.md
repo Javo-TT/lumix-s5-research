@@ -11,7 +11,7 @@ When you press PLAY on an empty card, the camera still does a surprising amount 
 | [Architecture](docs/ARCHITECTURE.md) | How boot, controls, imaging and playback fit together |
 | [Research atlas](docs/ATLAS.md) | 14 chapters with observations, controls and unanswered questions |
 | [Photo Styles and live view](docs/COLOR.md) | Why two apparently identical preview formats need different handling |
-| [Reproduce the examples](docs/METHODS.md) | Run two synthetic exercises or identify a local V2.9 file |
+| [Reproduce the examples](docs/METHODS.md) | Run two synthetic exercises, compare a look on a synthetic still or identify a local V2.9 file |
 | [Research roadmap](ROADMAP.md) | Pick an experiment and see what would count as evidence |
 
 ## The goal

@@ -38,4 +38,12 @@ python3 -m unittest discover -s tests -v
 
 The first exercise filters a short list of draw events by the picture tick. The second calculates the first three row starts for each plane, given its stride. These examples contain no instructions or bytes from a camera. They demonstrate two sources of error that can change an interpretation.
 
+## Compare a look
+
+```sh
+python3 look_compare.py
+```
+
+This writes `build/look-comparison.html`. Open it in a browser and drag across the picture to compare a drawn scene with the same scene after a 17-point color grid. The page works offline. Both the scene and the look are synthetic, so it demonstrates the grid arithmetic and leaves camera color and live view uncalibrated.
+
 To challenge a claim, include the model, revision, input class, observable endpoint, control and first divergence. A mismatch can be a useful result. See [contribution guidance](../CONTRIBUTING.md).

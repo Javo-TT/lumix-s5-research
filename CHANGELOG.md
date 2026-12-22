@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased
+
+- An offline before and after page for a synthetic still and look.
+
 ## v0.1.0 · First public research edition
 
 - Fourteen subsystem summaries with comparison conditions and open questions.

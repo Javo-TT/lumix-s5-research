@@ -23,6 +23,6 @@ class Documentation(unittest.TestCase):
                         self.assertIn(anchor, [h.lower().replace(" ", "-") for h in headings])
 
     def test_examples_are_local(self):
-        for file in ["atlas.py", "experiments.py"]:
+        for file in ["atlas.py", "experiments.py", "look_compare.py"]:
             text = (ROOT / file).read_text(encoding="utf-8")
             self.assertNotIn("https://", text)

@@ -19,7 +19,7 @@ Run `python3 experiments.py`. In the first mode with selector 3, the second plan
 
 ## A Photo Style setting is one stage of the pipeline
 
-A stored grain level can persist when the enable decision changes. We observed the settings handoff into a still-image job. The next experiment needs to establish which outputs actually carry that effect. Likewise, a local LUT demonstration establishes that the host can render the look. It leaves the live display pipeline uncalibrated.
+A stored grain level can persist when the enable decision changes. We observed the settings handoff into a still-image job. The next experiment needs to establish which outputs actually carry that effect. Likewise, a local LUT demonstration establishes that the host can render the look. It leaves the live display pipeline uncalibrated. [Compare a synthetic look](METHODS.md#compare-a-look) to see that host-side step by itself.
 
 ## A useful comparison protocol
 
