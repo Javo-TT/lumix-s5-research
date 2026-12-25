@@ -1,6 +1,6 @@
 # Release notes
 
-## Unreleased
+## v0.2.0 · Look comparison
 
 - An offline before and after page for a synthetic still and look.
 
